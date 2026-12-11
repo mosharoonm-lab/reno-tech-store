@@ -1,0 +1,1833 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>رينو تك | Reno Tech - للتكييفات والأجهزة المنزلية وفلاتر المياه</title>
+    <!-- تحميل Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- تحميل خط Cairo و Tajawal للغة العربية -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- أيقونات Lucide -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            dark: '#0B192C',
+                            navy: '#1E3E62',
+                            sky: '#0EA5E9',
+                            accent: '#E11D48',
+                            light: '#F8FAFC'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #F1F5F9;
+            scroll-behavior: smooth;
+        }
+        /* شريط تمرير مخصص */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #94a3b8;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #64748b;
+        }
+        .product-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .product-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 25px -5px rgba(11, 25, 44, 0.1), 0 8px 10px -6px rgba(11, 25, 44, 0.08);
+        }
+        @keyframes pulseSlow {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+        .animate-pulse-slow {
+            animation: pulseSlow 2.5s infinite;
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased selection:bg-sky-500 selection:text-white">
+
+    <!-- شريط التنبيه العلوي -->
+    <div class="bg-gradient-to-l from-brand-dark via-brand-navy to-brand-dark text-white text-xs sm:text-sm py-2 px-4 text-center font-medium border-b border-white/10">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-2 sm:gap-6">
+            <span class="flex items-center gap-1.5 text-sky-300">
+                <i data-lucide="sparkles" class="w-4 h-4"></i>
+                عروض التوفير الكبرى من رينو تك
+            </span>
+            <span class="hidden sm:inline text-white/30">|</span>
+            <span class="flex items-center gap-1.5">
+                <i data-lucide="banknote" class="w-4 h-4 text-amber-300"></i>
+                الدفع نقداً عند الاستلام بعد المعاينة
+            </span>
+            <span class="hidden md:inline text-white/30">|</span>
+            <span class="hidden md:flex items-center gap-1.5 text-emerald-300">
+                <i data-lucide="shield-check" class="w-4 h-4"></i>
+                ضمان الوكيل الرسمي 100%
+            </span>
+        </div>
+    </div>
+
+    <!-- الهيدر الرئيسي (Header) -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md shadow-sm border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20 gap-4">
+                
+                <!-- الشعار (Logo) -->
+                <a href="#" onclick="resetFilters()" class="flex items-center gap-3 shrink-0 group">
+                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-brand-dark to-sky-600 flex items-center justify-center text-white shadow-lg shadow-sky-500/20 group-hover:scale-105 transition-transform">
+                        <i data-lucide="snowflake" class="w-6 h-6 text-sky-300"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-1.5">
+                            <span class="text-2xl font-black tracking-tight text-brand-dark">رينو <span class="text-sky-600">تك</span></span>
+                        </div>
+                        <p class="text-[11px] font-semibold text-slate-500 -mt-1">RENO TECH STORE</p>
+                    </div>
+                </a>
+
+                <!-- شريط البحث (Desktop) -->
+                <div class="hidden md:flex flex-1 max-w-xl mx-4">
+                    <div class="relative w-full">
+                        <input type="text" id="searchInputDesktop" oninput="handleSearch(this.value)" 
+                            placeholder="ابحث عن تكييف، فلتر مياه، سخان، أو ماركة (يونيون إير، كاريير، تانك...)" 
+                            class="w-full bg-slate-100 hover:bg-slate-200/70 focus:bg-white text-slate-800 rounded-2xl py-2.5 pr-11 pl-4 border border-slate-200 focus:border-sky-500 focus:ring-4 focus:ring-sky-500/10 outline-none transition-all text-sm">
+                        <i data-lucide="search" class="w-5 h-5 text-slate-400 absolute right-3.5 top-1/2 -translate-y-1/2"></i>
+                        <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-rose-500">
+                            <i data-lucide="x-circle" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- أزرار التحكم (إدارة المنتجات + السلة) -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <!-- زر لوحة إدارة المنتجات -->
+                    <button onclick="openAdminModal()" 
+                        class="flex items-center gap-2 px-3 sm:px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs sm:text-sm transition-colors border border-slate-200"
+                        title="إضافة أو تعديل المنتجات">
+                        <i data-lucide="settings-2" class="w-4 h-4 text-brand-navy"></i>
+                        <span class="hidden sm:inline">إدارة المنتجات</span>
+                    </button>
+
+                    <!-- زر سلة المشتريات -->
+                    <button onclick="toggleCart(true)" 
+                        class="relative flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-brand-dark hover:bg-brand-navy text-white font-bold text-sm shadow-md shadow-brand-dark/20 transition-all active:scale-95">
+                        <i data-lucide="shopping-cart" class="w-5 h-5 text-sky-400"></i>
+                        <span class="hidden sm:inline">السلة</span>
+                        <span id="cartBadge" class="bg-rose-600 text-white text-xs font-extrabold px-2 py-0.5 rounded-full min-w-[24px] text-center shadow-sm">
+                            0
+                        </span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- شريط البحث للموبايل -->
+            <div class="pb-3 md:hidden">
+                <div class="relative w-full">
+                    <input type="text" id="searchInputMobile" oninput="handleSearch(this.value)" 
+                        placeholder="ابحث عن تكييف، فلتر تانك، سخان..." 
+                        class="w-full bg-slate-100 focus:bg-white text-slate-800 rounded-xl py-2.5 pr-10 pl-4 border border-slate-200 focus:border-sky-500 outline-none text-sm">
+                    <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute right-3.5 top-1/2 -translate-y-1/2"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- القسم الرئيسي (Hero Banner) -->
+    <section class="relative overflow-hidden bg-gradient-to-bl from-brand-dark via-[#13294B] to-brand-navy text-white">
+        <!-- أشكال ديكورية خلفية -->
+        <div class="absolute top-0 left-0 w-96 h-96 bg-sky-500/10 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2 pointer-events-none"></div>
+        <div class="absolute bottom-0 right-0 w-80 h-80 bg-rose-500/10 rounded-full blur-3xl translate-x-1/3 translate-y-1/3 pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-7 space-y-5 text-center lg:text-right">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-rose-600/20 border border-rose-500/40 text-rose-300 text-xs sm:text-sm font-bold">
+                        <span class="w-2 h-2 rounded-full bg-rose-500 animate-ping"></span>
+                        خصومات حصرية لفترة محدودة تصل إلى 3,100 ج.م
+                    </div>
+                    <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black leading-tight">
+                        أقوى عروض <span class="text-transparent bg-clip-text bg-gradient-to-l from-sky-300 to-cyan-200">التكييفات وفلاتر المياه</span> في مصر
+                    </h1>
+                    <p class="text-slate-300 text-sm sm:text-base max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        تسوّق الآن من <strong class="text-white">رينو تك</strong> بأفضل الأسعار التنافسية على أشهر الماركات العالمية: يونيون إير، كاريير، تورنيدو، أورا، فريش، هاير، ميديا، وفلاتر تانك الأصلية مع الدفع عند الاستلام.
+                    </p>
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-2">
+                        <a href="#productsSection" class="px-6 py-3 rounded-xl bg-sky-500 hover:bg-sky-400 text-brand-dark font-extrabold text-sm sm:text-base shadow-lg shadow-sky-500/30 transition-all flex items-center gap-2">
+                            <span>تصفح العروض الآن</span>
+                            <i data-lucide="arrow-down-left" class="w-5 h-5"></i>
+                        </a>
+                        <button onclick="filterByCategory('ac')" class="px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-sm sm:text-base backdrop-blur-sm border border-white/15 transition-all">
+                            عروض التكييفات
+                        </button>
+                    </div>
+                </div>
+
+                <!-- بطاقة عرض مميز داخل البانر -->
+                <div class="lg:col-span-5">
+                    <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-3xl p-5 sm:p-6 shadow-2xl relative">
+                        <div class="absolute -top-3 left-6 bg-rose-600 text-white text-xs font-black px-3 py-1 rounded-full shadow-md">
+                            الأكثر طلباً 🔥
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl bg-white border border-white/20 flex items-center justify-center shrink-0 p-2 overflow-hidden shadow-inner">
+                                <img src="https://images.unsplash.com/photo-1631545806609-35d4ae440431?auto=format&fit=crop&w=400&q=85" 
+                                     alt="تكييف يونيون اير انفرتر 1.5 حصان" 
+                                     onerror="this.src='https://placehold.co/300x300/ffffff/0B192C?text=Unionaire+AC'"
+                                     class="w-full h-full object-contain rounded-xl">
+                            </div>
+                            <div class="space-y-1.5">
+                                <span class="text-xs font-bold text-sky-300">يونيون إير انفرتر</span>
+                                <h3 class="text-lg sm:text-xl font-extrabold text-white">تكييف 1.5 حصان بارد</h3>
+                                <p class="text-xs text-slate-300">توفير حتى 40% من الكهرباء • تبريد فائق السرعة</p>
+                                <div class="flex items-baseline gap-2 pt-1">
+                                    <span class="text-2xl font-black text-amber-300">16,999 <span class="text-xs font-bold">ج.م</span></span>
+                                    <span class="text-xs text-slate-400 line-through">19,000 ج.م</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-white/10 flex items-center justify-between">
+                            <span class="text-xs text-emerald-300 font-bold flex items-center gap-1">
+                                <i data-lucide="tag" class="w-3.5 h-3.5"></i>
+                                وفر 2,001 ج.م فوراً
+                            </span>
+                            <button onclick="quickAddById(1)" class="px-4 py-1.5 rounded-xl bg-white text-brand-dark hover:bg-sky-300 font-extrabold text-xs transition-colors">
+                                أضف للسلة +
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- المحتوى الرئيسي: الفلاتر وشبكة المنتجات -->
+    <main id="productsSection" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+        
+        <!-- شريط التبويبات والفلترة والترتيب -->
+        <div class="bg-white rounded-3xl p-4 sm:p-6 shadow-sm border border-slate-200/80 mb-8 space-y-5">
+            
+            <!-- الصف الأول: تبويبات الأقسام الرئيسية -->
+            <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-4">
+                <div class="flex items-center gap-2 overflow-x-auto pb-1 w-full lg:w-auto" id="categoryTabs">
+                    <button onclick="filterByCategory('all')" data-cat="all" class="cat-btn active px-4 py-2 rounded-xl text-sm font-bold whitespace-nowrap transition-all bg-brand-dark text-white shadow-sm">
+                        الكل (23)
+                    </button>
+                    <button onclick="filterByCategory('ac')" data-cat="ac" class="cat-btn px-4 py-2 rounded-xl text-sm font-bold whitespace-nowrap transition-all bg-slate-100 text-slate-600 hover:bg-slate-200">
+                        كل التكييفات
+                    </button>
+                    <button onclick="filterByCategory('ac-1.5')" data-cat="ac-1.5" class="cat-btn px-4 py-2 rounded-xl text-sm font-bold whitespace-nowrap transition-all bg-slate-100 text-slate-600 hover:bg-slate-200">
+                        تكييف 1.5 حصان
+                    </button>
+                    <button onclick="filterByCategory('ac-2.25')" data-cat="ac-2.25" class="cat-btn px-4 py-2 rounded-xl text-sm font-bold whitespace-nowrap transition-all bg-slate-100 text-slate-600 hover:bg-slate-200">
+                        تكييف 2.25 حصان
+                    </button>
+                    <button onclick="filterByCategory('dispenser')" data-cat="dispenser" class="cat-btn px-4 py-2 rounded-xl text-sm font-bold whitespace-nowrap transition-all bg-slate-100 text-slate-600 hover:bg-slate-200">
+                        مبردات مياه
+                    </button>
+                    <button onclick="filterByCategory('appliances')" data-cat="appliances" class="cat-btn px-4 py-2 rounded-xl text-sm font-bold whitespace-nowrap transition-all bg-slate-100 text-slate-600 hover:bg-slate-200">
+                        أجهزة منزلية ومطبخ
+                    </button>
+                    <button onclick="filterByCategory('fans')" data-cat="fans" class="cat-btn px-4 py-2 rounded-xl text-sm font-bold whitespace-nowrap transition-all bg-slate-100 text-slate-600 hover:bg-slate-200">
+                        مراوح وصواعق
+                    </button>
+                    <button onclick="filterByCategory('filter-heater')" data-cat="filter-heater" class="cat-btn px-4 py-2 rounded-xl text-sm font-bold whitespace-nowrap transition-all bg-slate-100 text-slate-600 hover:bg-slate-200">
+                        فلاتر وسخانات
+                    </button>
+                </div>
+
+                <!-- عدد النتائج المعروضة -->
+                <div class="text-xs sm:text-sm font-bold text-slate-500 flex items-center gap-2">
+                    <span>عرض</span>
+                    <span id="resultsCount" class="px-2.5 py-0.5 rounded-lg bg-sky-50 text-sky-700 font-extrabold">23</span>
+                    <span>منتج متاح</span>
+                </div>
+            </div>
+
+            <!-- الصف الثاني: فلتر الماركة والترتيب حسب السعر -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 items-center">
+                <!-- فلتر الماركة -->
+                <div>
+                    <label class="block text-xs font-bold text-slate-500 mb-1">تصفية حسب الماركة:</label>
+                    <div class="relative">
+                        <select id="brandFilter" onchange="applyFilters()" class="w-full appearance-none bg-slate-50 border border-slate-200 text-slate-800 text-sm font-bold rounded-xl px-4 py-2.5 focus:outline-none focus:border-sky-500 cursor-pointer">
+                            <option value="all">جميع الماركات</option>
+                            <option value="يونيون إير">يونيون إير (Unionaire)</option>
+                            <option value="أورا">أورا (Aura)</option>
+                            <option value="فريش">فريش (Fresh)</option>
+                            <option value="تورنيدو">تورنيدو (Tornado)</option>
+                            <option value="هاير">هاير (Haier)</option>
+                            <option value="كاريير">كاريير (Carrier)</option>
+                            <option value="ميديا">ميديا (Midea)</option>
+                            <option value="كولدير">كولدير (Koldair)</option>
+                            <option value="سوناي">سوناي (Sonai)</option>
+                            <option value="ATA">إيه تي إيه (ATA)</option>
+                            <option value="تانك">تانك (Tank)</option>
+                            <option value="ليفون">ليفون (Levon)</option>
+                            <option value="ستار ماكس">ستار ماكس (Star Max)</option>
+                        </select>
+                        <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                    </div>
+                </div>
+
+                <!-- فلتر التقنية / النوع -->
+                <div>
+                    <label class="block text-xs font-bold text-slate-500 mb-1">المواصفات:</label>
+                    <div class="relative">
+                        <select id="featureFilter" onchange="applyFilters()" class="w-full appearance-none bg-slate-50 border border-slate-200 text-slate-800 text-sm font-bold rounded-xl px-4 py-2.5 focus:outline-none focus:border-sky-500 cursor-pointer">
+                            <option value="all">كل المواصفات</option>
+                            <option value="انفرتر">انفرتر (موفر للطاقة)</option>
+                            <option value="ديجيتال">ديجيتال</option>
+                            <option value="بارد ساخن">بارد ساخن</option>
+                            <option value="قارورة سفلية">قارورة سفلية</option>
+                            <option value="مراحل">فلاتر متعددة المراحل</option>
+                        </select>
+                        <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                    </div>
+                </div>
+
+                <!-- الترتيب حسب السعر -->
+                <div>
+                    <label class="block text-xs font-bold text-slate-500 mb-1">ترتيب العرض:</label>
+                    <div class="relative">
+                        <select id="sortFilter" onchange="applyFilters()" class="w-full appearance-none bg-slate-50 border border-slate-200 text-slate-800 text-sm font-bold rounded-xl px-4 py-2.5 focus:outline-none focus:border-sky-500 cursor-pointer">
+                            <option value="default">الترتيب الافتراضي (المميز)</option>
+                            <option value="price-asc">السعر: من الأقل إلى الأعلى</option>
+                            <option value="price-desc">السعر: من الأعلى إلى الأقل</option>
+                            <option value="discount-desc">أكبر قيمة توفير (الخصم)</option>
+                        </select>
+                        <i data-lucide="arrow-up-down" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                    </div>
+                </div>
+
+                <!-- زر إعادة ضبط الفلاتر -->
+                <div class="sm:pt-5">
+                    <button onclick="resetFilters()" class="w-full py-2.5 px-4 rounded-xl border border-slate-200 hover:bg-rose-50 hover:text-rose-600 hover:border-rose-200 text-slate-600 text-sm font-bold transition-colors flex items-center justify-center gap-2">
+                        <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                        <span>إعادة ضبط الفلاتر</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- شبكة عرض المنتجات -->
+        <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            <!-- يتم توليد البطاقات ديناميكياً عبر JavaScript -->
+        </div>
+
+        <!-- رسالة في حال عدم وجود نتائج -->
+        <div id="emptyState" class="hidden text-center py-16 bg-white rounded-3xl border border-slate-200">
+            <div class="w-16 h-16 bg-slate-100 rounded-full flex items-center justify-center mx-auto mb-4 text-slate-400">
+                <i data-lucide="search-x" class="w-8 h-8"></i>
+            </div>
+            <h3 class="text-xl font-extrabold text-slate-800 mb-2">لا توجد منتجات مطابقة لبحثك</h3>
+            <p class="text-slate-500 text-sm mb-6">جرب تغيير كلمات البحث أو إزالة بعض الفلاتر لعرض جميع العروض المتاحة.</p>
+            <button onclick="resetFilters()" class="px-6 py-2.5 rounded-xl bg-brand-dark text-white font-bold text-sm hover:bg-brand-navy transition-colors">
+                عرض كل المنتجات
+            </button>
+        </div>
+    </main>
+
+    <!-- مميزات المتجر (Trust Badges) -->
+    <section class="bg-white border-t border-slate-200 py-12 mt-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="flex items-start gap-4 p-4 rounded-2xl bg-slate-50 border border-slate-100">
+                    <div class="w-12 h-12 rounded-xl bg-sky-100 text-sky-600 flex items-center justify-center shrink-0">
+                        <i data-lucide="badge-check" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-extrabold text-slate-800 text-base">منتجات أصلية 100%</h4>
+                        <p class="text-xs text-slate-500 mt-1 leading-relaxed">جميع التكييفات والفلاتر والسخانات بضمان الوكيل المعتمد في مصر.</p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-4 p-4 rounded-2xl bg-slate-50 border border-slate-100">
+                    <div class="w-12 h-12 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center shrink-0">
+                        <i data-lucide="percent" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-extrabold text-slate-800 text-base">أقل سعر في السوق</h4>
+                        <p class="text-xs text-slate-500 mt-1 leading-relaxed">خصومات حقيقية ومباشرة على كافة الموديلات والماركات العالمية.</p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-4 p-4 rounded-2xl bg-slate-50 border border-slate-100">
+                    <div class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0">
+                        <i data-lucide="banknote" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-extrabold text-slate-800 text-base">الدفع عند الاستلام</h4>
+                        <p class="text-xs text-slate-500 mt-1 leading-relaxed">اطلب الآن وادفع نقداً عند استلام المنتج ومعاينته أمام باب منزلك.</p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-4 p-4 rounded-2xl bg-slate-50 border border-slate-100">
+                    <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center shrink-0">
+                        <i data-lucide="headphones" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-extrabold text-slate-800 text-base">دعم فني وتركيب</h4>
+                        <p class="text-xs text-slate-500 mt-1 leading-relaxed">فريق متخصص لمساعدتك في اختيار القدرة المناسبة لمساحة غرفتك.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- الفوتر (Footer) -->
+    <footer class="bg-brand-dark text-slate-300 pt-12 pb-8 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-white/10">
+                <div>
+                    <div class="flex items-center gap-2.5 mb-4">
+                        <div class="w-9 h-9 rounded-xl bg-sky-500 flex items-center justify-center text-brand-dark">
+                            <i data-lucide="snowflake" class="w-5 h-5"></i>
+                        </div>
+                        <span class="text-2xl font-black text-white">رينو <span class="text-sky-400">تك</span></span>
+                    </div>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        وجهتك الأولى لشراء التكييفات وفلاتر المياه والسخانات بأفضل الأسعار في مصر. نضمن لك الجودة، السرعة، وخدمة ما بعد البيع.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="text-white font-extrabold text-base mb-4">أقسام المتجر</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><button onclick="filterByCategory('ac'); window.scrollTo(0,400)" class="hover:text-sky-400 transition-colors">تكييفات (1.5 و 2.25 حصان)</button></li>
+                        <li><button onclick="filterByCategory('dispenser'); window.scrollTo(0,400)" class="hover:text-sky-400 transition-colors">مبردات مياه كولدير وسوناي</button></li>
+                        <li><button onclick="filterByCategory('appliances'); window.scrollTo(0,400)" class="hover:text-sky-400 transition-colors">ديب فريزر وبوتاجاز وميكروويف وخلاطات</button></li>
+                        <li><button onclick="filterByCategory('fans'); window.scrollTo(0,400)" class="hover:text-sky-400 transition-colors">مراوح ATA وصواعق ناموس</button></li>
+                        <li><button onclick="filterByCategory('filter-heater'); window.scrollTo(0,400)" class="hover:text-sky-400 transition-colors">فلاتر مياه تانك وسخانات ليفون</button></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-extrabold text-base mb-4">تواصل معنا</h4>
+                    <ul class="space-y-2.5 text-sm text-slate-400">
+                        <li class="flex items-center gap-2">
+                            <i data-lucide="map-pin" class="w-4 h-4 text-sky-400"></i>
+                            <span>جمهورية مصر العربية - خدمة التوصيل لكافة المحافظات</span>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i data-lucide="clock" class="w-4 h-4 text-sky-400"></i>
+                            <span>يومياً من 10 صباحاً حتى 11 مساءً</span>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i data-lucide="phone-call" class="w-4 h-4 text-emerald-400"></i>
+                            <span dir="ltr">0100 000 0000</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="pt-6 text-center text-xs text-slate-500 flex flex-col sm:flex-row items-center justify-between gap-2">
+                <p>© 2025 متجر رينو تك (Reno Tech). جميع الحقوق محفوظة.</p>
+                <p>الأسعار شاملة ضريبة القيمة المضافة وبالجنيه المصري (ج.م).</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- سلة المشتريات الجانبية (Cart Drawer) -->
+    <!-- ===================================================================== -->
+    <div id="cartOverlay" onclick="toggleCart(false)" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden transition-opacity"></div>
+    <aside id="cartDrawer" class="fixed top-0 left-0 h-full w-full max-w-md bg-white z-50 shadow-2xl transform -translate-x-full transition-transform duration-300 flex flex-col">
+        <!-- رأس السلة -->
+        <div class="p-5 bg-brand-dark text-white flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+                <i data-lucide="shopping-bag" class="w-5 h-5 text-sky-400"></i>
+                <h2 class="text-lg font-extrabold">سلة المشتريات</h2>
+                <span id="cartDrawerCount" class="bg-sky-500 text-brand-dark text-xs font-black px-2 py-0.5 rounded-full">0</span>
+            </div>
+            <button onclick="toggleCart(false)" class="p-1.5 rounded-lg hover:bg-white/10 text-slate-300 hover:text-white transition-colors">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+        </div>
+
+        <!-- محتوى السلة (قائمة المنتجات أو نموذج الطلب) -->
+        <div id="cartBody" class="flex-1 overflow-y-auto p-5 space-y-4">
+            <!-- يتم ملؤها ديناميكياً -->
+        </div>
+
+        <!-- تذييل السلة (ملخص الحساب وزر إتمام الطلب) -->
+        <div id="cartFooter" class="p-5 bg-slate-50 border-t border-slate-200 space-y-3 hidden">
+            <div class="space-y-1.5 text-sm">
+                <div class="flex justify-between text-slate-500">
+                    <span>المجموع قبل الخصم:</span>
+                    <span id="cartOldTotal" class="line-through">0 ج.م</span>
+                </div>
+                <div class="flex justify-between text-emerald-600 font-bold">
+                    <span>إجمالي التوفير:</span>
+                    <span id="cartSavings">0 ج.م</span>
+                </div>
+                <div class="flex justify-between text-xs font-bold text-amber-700 bg-amber-50 border border-amber-200 px-2.5 py-1.5 rounded-lg">
+                    <span class="flex items-center gap-1"><i data-lucide="banknote" class="w-3.5 h-3.5"></i> طريقة الدفع المتاحة:</span>
+                    <span>الدفع نقداً عند الاستلام</span>
+                </div>
+                <div class="flex justify-between text-base font-black text-brand-dark pt-2 border-t border-slate-200">
+                    <span>الإجمالي النهائي:</span>
+                    <span id="cartFinalTotal" class="text-xl text-sky-600">0 ج.م</span>
+                </div>
+            </div>
+            <button id="proceedCheckoutBtn" onclick="showCheckoutForm()" class="w-full py-3.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-base shadow-lg shadow-rose-600/25 transition-all flex items-center justify-center gap-2">
+                <span>إتمام الطلب (الدفع عند الاستلام)</span>
+                <i data-lucide="arrow-left" class="w-5 h-5"></i>
+            </button>
+        </div>
+    </aside>
+
+    <!-- ===================================================================== -->
+    <!-- نافذة تفاصيل المنتج السريعة (Product Details Modal) -->
+    <!-- ===================================================================== -->
+    <div id="detailsModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-slate-200 animate-fade-in">
+            <div id="detailsModalContent"></div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- نافذة تأكيد الطلب والفاتورة (Order Confirmation Modal) -->
+    <!-- ===================================================================== -->
+    <div id="orderSuccessModal" class="fixed inset-0 bg-slate-900/70 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl text-center space-y-5 relative overflow-hidden">
+            <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto">
+                <i data-lucide="check-circle-2" class="w-10 h-10"></i>
+            </div>
+            <div>
+                <span id="orderNumberBadge" class="inline-block px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-extrabold mb-2">رقم الطلب: #RT-1024</span>
+                <h3 class="text-2xl font-black text-brand-dark">تم استلام طلبك بنجاح!</h3>
+                <p class="text-sm text-slate-500 mt-1">شكراً لتسوقك من <strong>رينو تك</strong>. سيتواصل معك فريق خدمة العملاء قريباً لتأكيد موعد التوصيل.</p>
+            </div>
+            
+            <!-- ملخص الفاتورة -->
+            <div id="invoiceSummary" class="bg-slate-50 rounded-2xl p-4 text-right text-xs space-y-2 border border-slate-200 max-h-52 overflow-y-auto">
+                <!-- تفاصيل الفاتورة -->
+            </div>
+
+            <button onclick="closeOrderSuccessModal()" class="w-full py-3 rounded-xl bg-brand-dark hover:bg-brand-navy text-white font-extrabold text-sm transition-colors">
+                متابعة التسوق
+            </button>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- لوحة إدارة المنتجات المبسطة (Admin Modal) -->
+    <!-- ===================================================================== -->
+    <div id="adminModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-3xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+            <div class="p-5 bg-brand-dark text-white flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <i data-lucide="sliders" class="w-5 h-5 text-sky-400"></i>
+                    <h3 class="text-lg font-extrabold">لوحة إدارة منتجات رينو تك</h3>
+                </div>
+                <button onclick="closeAdminModal()" class="p-1.5 rounded-lg hover:bg-white/10 text-slate-300">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div class="p-5 overflow-y-auto space-y-6">
+                <!-- نموذج إضافة / تعديل منتج -->
+                <form id="productForm" onsubmit="saveProductFromAdmin(event)" class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-4">
+                    <div class="flex items-center justify-between">
+                        <h4 id="adminFormTitle" class="font-extrabold text-brand-dark text-sm">إضافة منتج / عرض جديد</h4>
+                        <button type="button" id="cancelEditBtn" onclick="resetAdminForm()" class="hidden text-xs text-rose-600 font-bold hover:underline">إلغاء التعديل</button>
+                    </div>
+                    <input type="hidden" id="editProductId">
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-600 mb-1">اسم المنتج *</label>
+                            <input type="text" id="prodName" required placeholder="مثال: تكييف كاريير 1.5 حصان انفرتر" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-sky-500 outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-600 mb-1">الماركة *</label>
+                            <input type="text" id="prodBrand" required placeholder="مثال: كاريير، يونيون إير، تانك..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-sky-500 outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-600 mb-1">القسم *</label>
+                            <select id="prodCategory" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white focus:border-sky-500 outline-none">
+                                <option value="ac-1.5">تكييف 1.5 حصان</option>
+                                <option value="ac-2.25">تكييف 2.25 حصان</option>
+                                <option value="dispenser">مبرد مياه</option>
+                                <option value="appliances">أجهزة منزلية ومطبخ</option>
+                                <option value="fans">مراوح وصواعق</option>
+                                <option value="filter">فلتر مياه</option>
+                                <option value="heater">سخان مياه</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-600 mb-1">المواصفات المختصرة *</label>
+                            <input type="text" id="prodSpecs" required placeholder="مثال: انفرتر • بارد فقط • شاشة ديجيتال" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-sky-500 outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-600 mb-1">السعر الحالي (ج.م) *</label>
+                            <input type="number" id="prodPrice" required min="1" placeholder="16999" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-sky-500 outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-600 mb-1">السعر القديم قبل الخصم (اختياري)</label>
+                            <input type="number" id="prodOldPrice" min="0" placeholder="اتركه فارغاً إذا كان سعراً ثابتاً" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-sky-500 outline-none">
+                        </div>
+                        <div class="sm:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-3 bg-white p-3 rounded-xl border border-slate-200">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 mb-1">رابط صورة المنتج (URL):</label>
+                                <input type="url" id="prodImageUrl" oninput="previewAdminImage(this.value)" placeholder="https://example.com/product.jpg" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs focus:border-sky-500 outline-none" dir="ltr">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 mb-1">أو رفع صورة حقيقية من الجهاز/الهاتف:</label>
+                                <label class="flex items-center justify-center gap-2 w-full rounded-xl border-2 border-dashed border-sky-300 bg-sky-50/60 hover:bg-sky-100/70 text-sky-700 px-3 py-2 text-xs font-bold cursor-pointer transition-colors">
+                                    <i data-lucide="camera" class="w-4 h-4"></i>
+                                    <span>اختر صورة حقيقية للمنتج</span>
+                                    <input type="file" id="prodImageFile" accept="image/*" onchange="handleAdminFileUpload(event)" class="hidden">
+                                </label>
+                            </div>
+                            <div id="adminImagePreviewWrap" class="hidden sm:col-span-2 flex items-center gap-3 pt-1">
+                                <img id="adminImagePreview" src="" alt="معاينة الصورة" class="w-16 h-16 object-contain rounded-xl border border-slate-200 bg-white p-1">
+                                <span class="text-xs text-emerald-600 font-bold">تم تجهيز الصورة للمعاينة والحفظ ✓</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex justify-end gap-2">
+                        <button type="submit" class="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-sm transition-colors">
+                            حفظ المنتج
+                        </button>
+                    </div>
+                </form>
+
+                <!-- جدول المنتجات الحالية للتعديل السريع -->
+                <div>
+                    <div class="flex items-center justify-between mb-3">
+                        <h4 class="font-extrabold text-slate-800 text-sm">قائمة المنتجات الحالية (<span id="adminProductsCount">0</span>)</h4>
+                        <button onclick="restoreDefaultProducts()" class="text-xs text-slate-500 hover:text-rose-600 font-bold underline">استعادة القائمة الافتراضية</button>
+                    </div>
+                    <div class="border border-slate-200 rounded-2xl overflow-hidden">
+                        <table class="w-full text-right text-xs sm:text-sm">
+                            <thead class="bg-slate-100 text-slate-600 font-bold">
+                                <tr>
+                                    <th class="p-3">الصورة</th>
+                                    <th class="p-3">المنتج</th>
+                                    <th class="p-3">السعر الحالي</th>
+                                    <th class="p-3 hidden sm:table-cell">السعر القديم</th>
+                                    <th class="p-3 text-center">إجراءات</th>
+                                </tr>
+                            </thead>
+                            <tbody id="adminProductsList" class="divide-y divide-slate-100">
+                                <!-- صفوف المنتجات -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- مدخل مخفي لتغيير صورة أي منتج مباشرة من بطاقته -->
+    <input type="file" id="quickCardImageInput" accept="image/*" class="hidden" onchange="processQuickCardImage(event)">
+
+    <!-- إشعار منبثق (Toast Notification) -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-brand-dark text-white px-4 py-3 rounded-2xl shadow-xl border border-white/10 flex items-center gap-3 text-sm font-bold">
+            <div class="w-7 h-7 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">
+                <i data-lucide="check" class="w-4 h-4"></i>
+            </div>
+            <span id="toastMessage">تمت الإضافة إلى السلة</span>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- كود JavaScript للتشغيل الكامل -->
+    <!-- ===================================================================== -->
+    <script>
+        // صور احتياطية حقيقية لكل فئة في حال تعذر تحميل أي رابط خارجي
+        const FALLBACK_PHOTOS = {
+            ac: "https://images.unsplash.com/photo-1631545806609-35d4ae440431?auto=format&fit=crop&w=700&q=80",
+            filter: "https://images.unsplash.com/photo-1585837575652-267c041d77d4?auto=format&fit=crop&w=700&q=80",
+            heater: "https://images.pexels.com/photos/7130555/pexels-photo-7130555.jpeg?auto=compress&cs=tinysrgb&w=700",
+            dispenser: "https://images.pexels.com/photos/3735218/pexels-photo-3735218.jpeg?auto=compress&cs=tinysrgb&w=700",
+            fans: "https://images.pexels.com/photos/3675622/pexels-photo-3675622.jpeg?auto=compress&cs=tinysrgb&w=700",
+            appliances: "https://images.pexels.com/photos/6996088/pexels-photo-6996088.jpeg?auto=compress&cs=tinysrgb&w=700"
+        };
+
+        // 1. البيانات الافتراضية الكاملة (23 منتجاً: 13 الأساسي + 10 الجديدة) مع صور فوتوغرافية حقيقية لكل منتج
+        const DEFAULT_PRODUCTS = [
+            {
+                id: 1,
+                name: "تكييف يونيون اير انفرتر 1.5 حصان بارد",
+                brand: "يونيون إير",
+                category: "ac-1.5",
+                type: "ac",
+                specs: "انفرتر موفر للطاقة • بارد فقط • تبريد سريع",
+                price: 16999,
+                oldPrice: 19000,
+                badge: "أفضل سعر انفرتر",
+                specTag: "1.5 حصان • انفرتر",
+                image: "https://images.unsplash.com/photo-1631545806609-35d4ae440431?auto=format&fit=crop&w=700&q=85"
+            },
+            {
+                id: 2,
+                name: "تكييف اورا 1.5 حصان بارد انفرتر",
+                brand: "أورا",
+                category: "ac-1.5",
+                type: "ac",
+                specs: "تكنولوجيا انفرتر • بارد فقط • تشغيل هادئ",
+                price: 18900,
+                oldPrice: 22000,
+                badge: "وفر 3,100 ج.م",
+                specTag: "1.5 حصان • انفرتر",
+                image: "https://images.pexels.com/photos/3964736/pexels-photo-3964736.jpeg?auto=compress&cs=tinysrgb&w=700"
+            },
+            {
+                id: 3,
+                name: "تكييف اورا 2.25 حصان انفرتر بارد",
+                brand: "أورا",
+                category: "ac-2.25",
+                type: "ac",
+                specs: "قدرة 2.25 حصان • انفرتر • بارد • للمساحات الكبيرة",
+                price: 28000,
+                oldPrice: 31000,
+                badge: "عرض خاص",
+                specTag: "2.25 حصان • انفرتر",
+                image: "https://images.pexels.com/photos/7534294/pexels-photo-7534294.jpeg?auto=compress&cs=tinysrgb&w=700"
+            },
+            {
+                id: 4,
+                name: "تكييف فريش 1.5 حصان",
+                brand: "فريش",
+                category: "ac-1.5",
+                type: "ac",
+                specs: "1.5 حصان • توزيع هواء ذكي • فلاتر تنقية",
+                price: 17299,
+                oldPrice: 19200,
+                badge: "الأكثر مبيعاً",
+                specTag: "1.5 حصان",
+                image: "https://images.pexels.com/photos/6913382/pexels-photo-6913382.jpeg?auto=compress&cs=tinysrgb&w=700"
+            },
+            {
+                id: 5,
+                name: "تكييف تورنيدو ديجيتال 1.5 حصان",
+                brand: "تورنيدو",
+                category: "ac-1.5",
+                type: "ac",
+                specs: "شاشة ديجيتال LED • ضمان العربي • تبريد فائق",
+                price: 20900,
+                oldPrice: 23000,
+                badge: "ضمان العربي",
+                specTag: "1.5 حصان • ديجيتال",
+                image: "https://images.pexels.com/photos/5490235/pexels-photo-5490235.jpeg?auto=compress&cs=tinysrgb&w=700"
+            },
+            {
+                id: 6,
+                name: "تكييف هاير 1.5 حصان",
+                brand: "هاير",
+                category: "ac-1.5",
+                type: "ac",
+                specs: "1.5 حصان • تصميم عصري • تدفق هواء بعيد المدى",
+                price: 18900,
+                oldPrice: 21000,
+                badge: "سعر مميز",
+                specTag: "1.5 حصان",
+                image: "https://images.pexels.com/photos/7031706/pexels-photo-7031706.jpeg?auto=compress&cs=tinysrgb&w=700"
+            },
+            {
+                id: 7,
+                name: "تكييف كاريير 1.5 حصان اكس كول",
+                brand: "كاريير",
+                category: "ac-1.5",
+                type: "ac",
+                specs: "موديل X-Cool • تحمل درجات الحرارة العالية • 1.5 حصان",
+                price: 23300,
+                oldPrice: 24900,
+                badge: "كاريير الأصلي",
+                specTag: "1.5 حصان • X-Cool",
+                image: "https://images.pexels.com/photos/6492397/pexels-photo-6492397.jpeg?auto=compress&cs=tinysrgb&w=700"
+            },
+            {
+                id: 8,
+                name: "تكييف ميديا 1.5 حصان بارد",
+                brand: "ميديا",
+                category: "ac-1.5",
+                type: "ac",
+                specs: "1.5 حصان • بارد فقط • خاصية التتبع الذكي",
+                price: 20800,
+                oldPrice: 22500,
+                badge: "جودة عالية",
+                specTag: "1.5 حصان • بارد",
+                image: "https://images.pexels.com/photos/8134848/pexels-photo-8134848.jpeg?auto=compress&cs=tinysrgb&w=700"
+            },
+            {
+                id: 9,
+                name: "تكييف تورنيدو 2.25 حصان ديجيتال",
+                brand: "تورنيدو",
+                category: "ac-2.25",
+                type: "ac",
+                specs: "2.25 حصان • شاشة ديجيتال • ضمان العربي 5 سنوات",
+                price: 29900,
+                oldPrice: 32000,
+                badge: "قدرة عالية",
+                specTag: "2.25 حصان • ديجيتال",
+                image: "https://images.pexels.com/photos/6782567/pexels-photo-6782567.jpeg?auto=compress&cs=tinysrgb&w=700"
+            },
+            {
+                id: 10,
+                name: "فلتر تانك 3 مراحل",
+                brand: "تانك",
+                category: "filter",
+                type: "filter",
+                specs: "3 مراحل تنقية • إزالة الشوائب والكلور والطعم",
+                price: 900,
+                oldPrice: 1050,
+                badge: "اقتصادي",
+                specTag: "3 مراحل",
+                image: "https://images.pexels.com/photos/1458671/pexels-photo-1458671.jpeg?auto=compress&cs=tinysrgb&w=700"
+            },
+            {
+                id: 11,
+                name: "فلتر تانك 5 مراحل",
+                brand: "تانك",
+                category: "filter",
+                type: "filter",
+                specs: "5 مراحل تنقية متكاملة • مياه نقية وصحية",
+                price: 1325,
+                oldPrice: 1450,
+                badge: "الأكثر طلباً",
+                specTag: "5 مراحل",
+                image: "https://images.unsplash.com/photo-1585837575652-267c041d77d4?auto=format&fit=crop&w=700&q=85"
+            },
+            {
+                id: 12,
+                name: "فلتر تانك 7 مراحل",
+                brand: "تانك",
+                category: "filter",
+                type: "filter",
+                specs: "7 مراحل بالتناضح العكسي RO • خزان وموتور",
+                price: 3950,
+                oldPrice: 4500,
+                badge: "تنقية فائقة",
+                specTag: "7 مراحل RO",
+                image: "https://images.pexels.com/photos/3735218/pexels-photo-3735218.jpeg?auto=compress&cs=tinysrgb&w=700"
+            },
+            {
+                id: 13,
+                name: "سخان ليفون 10 لتر",
+                brand: "ليفون",
+                category: "heater",
+                type: "heater",
+                specs: "سعة 10 لتر • أمان كامل • تسخين فوري للمياه",
+                price: 5499,
+                oldPrice: 5900,
+                badge: "عرض خاص",
+                specTag: "سعة 10 لتر",
+                image: "https://images.pexels.com/photos/7130555/pexels-photo-7130555.jpeg?auto=compress&cs=tinysrgb&w=700"
+            },
+            {
+                id: 14,
+                name: "مروحة ATA 18 بوصة عمود",
+                brand: "ATA",
+                category: "fans",
+                type: "fans",
+                specs: "مقاس 18 بوصة • استانلس/عمود قابل لتعديل الارتفاع • 3 سرعات • موتور قوي",
+                price: 999,
+                oldPrice: 1200,
+                badge: "عرض الصيف",
+                specTag: "18 بوصة عمود",
+                image: "https://images.pexels.com/photos/3675622/pexels-photo-3675622.jpeg?auto=compress&cs=tinysrgb&w=700"
+            },
+            {
+                id: 15,
+                name: "مبرد مياه كولدير بارد فاتر",
+                brand: "كولدير",
+                category: "dispenser",
+                type: "dispenser",
+                specs: "مبرد مياه كولدير الأصلي • 2 حنفية (بارد / فاتر) • خزان استانلس ستيل",
+                price: 5690,
+                oldPrice: 5900,
+                badge: "كولدير الأصلي",
+                specTag: "بارد / فاتر",
+                image: "https://images.pexels.com/photos/416528/pexels-photo-416528.jpeg?auto=compress&cs=tinysrgb&w=700"
+            },
+            {
+                id: 16,
+                name: "مبرد مياه كولدير بارد ساخن",
+                brand: "كولدير",
+                category: "dispenser",
+                type: "dispenser",
+                specs: "مبرد مياه كولدير • بارد وساخن • قفل أمان للأطفال لحنفية المياه الساخنة",
+                price: 6400,
+                oldPrice: 0,
+                badge: "سعر مميز",
+                specTag: "بارد / ساخن",
+                image: "https://images.pexels.com/photos/1458671/pexels-photo-1458671.jpeg?auto=compress&cs=tinysrgb&w=700"
+            },
+            {
+                id: 17,
+                name: "مبرد مياه كولدير قارورة سفلية",
+                brand: "كولدير",
+                category: "dispenser",
+                type: "dispenser",
+                specs: "تحميل القارورة من الأسفل بسهولة • تصميم فاخر • بارد / فاتر / ساخن",
+                price: 9300,
+                oldPrice: 0,
+                badge: "قارورة سفلية",
+                specTag: "تحميل سفلي",
+                image: "https://images.pexels.com/photos/3735218/pexels-photo-3735218.jpeg?auto=compress&cs=tinysrgb&w=700"
+            },
+            {
+                id: 18,
+                name: "صاعق ناموس ستار ماكس 60×60",
+                brand: "ستار ماكس",
+                category: "fans",
+                type: "fans",
+                specs: "مقاس كبير 60×60 سم • لمبات جذب قوية وعالية الكفاءة • شبكة حماية أمان",
+                price: 850,
+                oldPrice: 0,
+                badge: "حجم كبير 60×60",
+                specTag: "مقاس 60×60",
+                image: "https://images.pexels.com/photos/1123262/pexels-photo-1123262.jpeg?auto=compress&cs=tinysrgb&w=700"
+            },
+            {
+                id: 19,
+                name: "مبرد مياه سوناي 3 حنفية",
+                brand: "سوناي",
+                category: "dispenser",
+                type: "dispenser",
+                specs: "مبرد مياه سوناي 3 حنفية (بارد / فاتر / ساخن) • تبريد فائق وكفاءة عالية",
+                price: 5999,
+                oldPrice: 0,
+                badge: "3 حنفية",
+                specTag: "بارد / فاتر / ساخن",
+                image: "https://images.unsplash.com/photo-1585837575652-267c041d77d4?auto=format&fit=crop&w=700&q=85"
+            },
+            {
+                id: 20,
+                name: "ديب فريزر فريش 5 درج",
+                brand: "فريش",
+                category: "appliances",
+                type: "appliances",
+                specs: "سعة 5 درج • تجميد سريع • موفر للكهرباء • ضمان فريش 5 سنوات",
+                price: 18999,
+                oldPrice: 20200,
+                badge: "وفر 1,201 ج.م",
+                specTag: "5 درج",
+                image: "https://images.pexels.com/photos/6996088/pexels-photo-6996088.jpeg?auto=compress&cs=tinysrgb&w=700"
+            },
+            {
+                id: 21,
+                name: "ميكروويف ATA 20 لتر",
+                brand: "ATA",
+                category: "appliances",
+                type: "appliances",
+                specs: "سعة 20 لتر • تسخين وإذابة تجميد سريعة • برامج طهي متعددة • تصميم أنيق",
+                price: 3699,
+                oldPrice: 0,
+                badge: "سعر مميز",
+                specTag: "سعة 20 لتر",
+                image: "https://images.pexels.com/photos/4686822/pexels-photo-4686822.jpeg?auto=compress&cs=tinysrgb&w=700"
+            },
+            {
+                id: 22,
+                name: "بوتاجاز فريش 4 شعلة",
+                brand: "فريش",
+                category: "appliances",
+                type: "appliances",
+                specs: "4 شعلة استانلس ستيل • فرن واسع بشواية • إشعال ذاتي • أمان وسهولة تنظيف",
+                price: 8099,
+                oldPrice: 8700,
+                badge: "عرض خاص",
+                specTag: "4 شعلة",
+                image: "https://images.pexels.com/photos/6996168/pexels-photo-6996168.jpeg?auto=compress&cs=tinysrgb&w=700"
+            },
+            {
+                id: 23,
+                name: "خلاط تانك 600 وات - سعة كبيرة",
+                brand: "تانك",
+                category: "appliances",
+                type: "appliances",
+                specs: "موتور قوي 600 وات (موديل 600) • شفرات استانلس حادة • دورق كبير ضد الكسر",
+                price: 1550,
+                oldPrice: 1950,
+                badge: "وفر 400 ج.م",
+                specTag: "قوة 600 وات",
+                image: "https://images.pexels.com/photos/7937008/pexels-photo-7937008.jpeg?auto=compress&cs=tinysrgb&w=700"
+            }
+        ];
+
+        // حالة التطبيق مع ترقية تلقائية لإضافة المنتجات الـ 10 الجديدة إذا كانت النسخة القديمة محفوظة
+        let storedProducts = JSON.parse(localStorage.getItem('reno_tech_products'));
+        if (storedProducts && Array.isArray(storedProducts)) {
+            storedProducts = storedProducts.map(sp => {
+                if (!sp.image) {
+                    const def = DEFAULT_PRODUCTS.find(dp => dp.id === sp.id);
+                    sp.image = def ? def.image : (FALLBACK_PHOTOS[sp.type] || FALLBACK_PHOTOS.ac);
+                }
+                return sp;
+            });
+            // دمج المنتجات الجديدة (14 إلى 23) تلقائياً إذا لم تكن موجودة
+            DEFAULT_PRODUCTS.forEach(defProd => {
+                if (!storedProducts.some(sp => sp.id === defProd.id)) {
+                    storedProducts.push(defProd);
+                }
+            });
+        }
+        let products = storedProducts || [...DEFAULT_PRODUCTS];
+        let cart = JSON.parse(localStorage.getItem('reno_tech_cart')) || [];
+        let currentCategory = 'all';
+        let currentSearch = '';
+        let isCheckoutView = false;
+        let pendingQuickImageProductId = null;
+
+        // حفظ البيانات في التخزين المحلي
+        function saveState() {
+            try {
+                localStorage.setItem('reno_tech_products', JSON.stringify(products));
+                localStorage.setItem('reno_tech_cart', JSON.stringify(cart));
+            } catch (err) {
+                showToast('تنبيه: حجم الصورة كبير للتخزين المحلي، يفضل استخدام رابط صورة');
+            }
+        }
+
+        // تنسيق الأرقام بالجنيه المصري
+        function formatPrice(num) {
+            return Number(num).toLocaleString('en-US') + ' ج.م';
+        }
+
+        // إطار عرض الصورة الفوتوغرافية الحقيقية لكل منتج مع شارات المواصفات وزر تحديث الصورة
+        function getProductPhotoFrame(product, isLarge = false) {
+            const fallbackUrl = FALLBACK_PHOTOS[product.type] || FALLBACK_PHOTOS.ac;
+            const imgSrc = product.image || fallbackUrl;
+            const heightClass = isLarge ? 'h-56 sm:h-64' : 'h-48';
+
+            let specBadge = product.specTag || '';
+            if (!specBadge) {
+                if (product.type === 'ac' || product.category.startsWith('ac')) {
+                    const hp = product.category === 'ac-2.25' ? '2.25 حصان' : '1.5 حصان';
+                    const inv = product.name.includes('انفرتر') ? ' • انفرتر' : '';
+                    specBadge = `${hp}${inv}`;
+                } else if (product.type === 'filter' || product.category === 'filter') {
+                    specBadge = product.name.includes('7') ? '7 مراحل RO' : (product.name.includes('5') ? '5 مراحل' : '3 مراحل');
+                } else {
+                    specBadge = product.brand;
+                }
+            }
+
+            return `
+            <div class="relative w-full ${heightClass} bg-white rounded-2xl border border-slate-100 shadow-inner flex items-center justify-center p-2.5 overflow-hidden group/img">
+                <img src="${imgSrc}" 
+                     alt="${product.name}" 
+                     loading="lazy"
+                     onerror="this.onerror=null; this.src='${fallbackUrl}';"
+                     class="w-full h-full object-contain rounded-xl transition-transform duration-500 ease-out group-hover:scale-105 group-hover/img:scale-105 drop-shadow-sm">
+                
+                <!-- شارة القدرة / السعة -->
+                <span class="absolute bottom-2.5 left-2.5 text-[11px] font-extrabold px-2.5 py-0.5 rounded-lg bg-brand-dark/90 text-white backdrop-blur-xs shadow-xs">
+                    ${specBadge}
+                </span>
+
+                <!-- زر سريع لتغيير الصورة بصورة حقيقية من الهاتف/الكمبيوتر -->
+                <button type="button" onclick="event.stopPropagation(); triggerQuickCardImage(${product.id})" 
+                        title="تغيير صورة المنتج بصورة حقيقية من جهازك"
+                        class="absolute top-2.5 left-2.5 opacity-0 group-hover/img:opacity-100 focus:opacity-100 transition-opacity bg-white/95 hover:bg-sky-600 text-slate-700 hover:text-white p-1.5 rounded-xl shadow-md border border-slate-200 flex items-center gap-1 text-[10px] font-bold">
+                    <i data-lucide="camera" class="w-3.5 h-3.5"></i>
+                    <span class="hidden sm:inline">تغيير الصورة</span>
+                </button>
+            </div>`;
+        }
+
+        // تغيير صورة المنتج مباشرة من البطاقة
+        function triggerQuickCardImage(productId) {
+            pendingQuickImageProductId = productId;
+            const input = document.getElementById('quickCardImageInput');
+            input.value = '';
+            input.click();
+        }
+
+        function processQuickCardImage(event) {
+            const file = event.target.files[0];
+            if (!file || !pendingQuickImageProductId) return;
+
+            compressImageFile(file, (dataUrl) => {
+                const idx = products.findIndex(p => p.id === pendingQuickImageProductId);
+                if (idx !== -1) {
+                    products[idx].image = dataUrl;
+                    saveState();
+                    applyFilters();
+                    showToast('تم تحديث صورة المنتج الحقيقية بنجاح ✓');
+                }
+                pendingQuickImageProductId = null;
+            });
+        }
+
+        // ضغط الصورة المرفوعة من الهاتف لتعمل بسرعة فائقة في المتصفح
+        function compressImageFile(file, callback) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onload = function() {
+                    const canvas = document.createElement('canvas');
+                    const maxDim = 650;
+                    let w = img.width;
+                    let h = img.height;
+                    if (w > maxDim || h > maxDim) {
+                        if (w > h) {
+                            h = Math.round((h * maxDim) / w);
+                            w = maxDim;
+                        } else {
+                            w = Math.round((w * maxDim) / h);
+                            h = maxDim;
+                        }
+                    }
+                    canvas.width = w;
+                    canvas.height = h;
+                    const ctx = canvas.getContext('2d');
+                    ctx.fillStyle = '#ffffff';
+                    ctx.fillRect(0, 0, w, h);
+                    ctx.drawImage(img, 0, 0, w, h);
+                    callback(canvas.toDataURL('image/jpeg', 0.85));
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // 2. عرض المنتجات في الشبكة
+        function renderProducts(list) {
+            const grid = document.getElementById('productsGrid');
+            const emptyState = document.getElementById('emptyState');
+            const resultsCount = document.getElementById('resultsCount');
+
+            resultsCount.textContent = list.length;
+
+            if (list.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            grid.innerHTML = list.map(product => {
+                const hasDiscount = product.oldPrice && product.oldPrice > product.price;
+                const saving = hasDiscount ? (product.oldPrice - product.price) : 0;
+                const discountPercent = hasDiscount ? Math.round((saving / product.oldPrice) * 100) : 0;
+
+                const topBadgesHtml = hasDiscount ? `
+                    <span class="bg-rose-600 text-white text-xs font-extrabold px-2.5 py-1 rounded-xl shadow-xs">
+                        خصم ${discountPercent}%
+                    </span>
+                    <span class="bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-bold px-2.5 py-1 rounded-xl">
+                        وفر ${saving.toLocaleString('en-US')} ج.م
+                    </span>
+                ` : `
+                    <span class="bg-sky-600 text-white text-xs font-extrabold px-2.5 py-1 rounded-xl shadow-xs">
+                        عرض مميز
+                    </span>
+                    <span class="bg-amber-50 text-amber-800 border border-amber-200 text-[11px] font-bold px-2 py-1 rounded-xl flex items-center gap-1">
+                        <i data-lucide="banknote" class="w-3 h-3"></i> الدفع عند الاستلام
+                    </span>
+                `;
+
+                const oldPriceHtml = hasDiscount ? `
+                    <div class="text-xs text-slate-400 line-through font-semibold">
+                        بدلاً من ${formatPrice(product.oldPrice)}
+                    </div>
+                ` : `
+                    <div class="text-[11px] text-emerald-600 font-bold flex items-center gap-1">
+                        <i data-lucide="banknote" class="w-3 h-3"></i> متاح الدفع عند الاستلام
+                    </div>
+                `;
+
+                return `
+                <article class="product-card bg-white rounded-3xl border border-slate-200/90 p-4 flex flex-col justify-between relative group">
+                    <!-- شارات الخصم -->
+                    <div class="flex items-center justify-between gap-2 mb-3 z-10">
+                        ${topBadgesHtml}
+                    </div>
+
+                    <!-- الصورة الحقيقية للمنتج -->
+                    <div onclick="openProductDetails(${product.id})" class="cursor-pointer">
+                        ${getProductPhotoFrame(product, false)}
+                    </div>
+
+                    <!-- معلومات المنتج -->
+                    <div class="pt-4 flex-1 flex flex-col justify-between space-y-3">
+                        <div>
+                            <div class="flex items-center justify-between text-xs text-slate-400 font-bold mb-1">
+                                <span>الماركة: <strong class="text-sky-600">${product.brand}</strong></span>
+                                <span class="text-[11px] text-amber-600 font-bold">${product.badge || ''}</span>
+                            </div>
+                            <h3 onclick="openProductDetails(${product.id})" class="text-base sm:text-lg font-extrabold text-brand-dark hover:text-sky-600 transition-colors cursor-pointer leading-snug">
+                                ${product.name}
+                            </h3>
+                            <p class="text-xs text-slate-500 mt-1.5 line-clamp-2 leading-relaxed">
+                                ${product.specs}
+                            </p>
+                        </div>
+
+                        <!-- الأسعار وأزرار الإجراء -->
+                        <div class="pt-3 border-t border-slate-100 space-y-3">
+                            <div class="flex items-baseline justify-between">
+                                <div>
+                                    ${oldPriceHtml}
+                                    <div class="text-xl sm:text-2xl font-black text-brand-dark">
+                                        ${Number(product.price).toLocaleString('en-US')} <span class="text-xs font-extrabold text-sky-600">ج.م</span>
+                                    </div>
+                                </div>
+                                <button onclick="openProductDetails(${product.id})" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 transition-colors" title="تفاصيل المنتج">
+                                    <i data-lucide="eye" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+
+                            <div class="grid grid-cols-5 gap-2">
+                                <button onclick="addToCart(${product.id})" class="col-span-4 py-2.5 px-3 rounded-xl bg-brand-dark hover:bg-sky-600 text-white font-extrabold text-xs sm:text-sm transition-colors flex items-center justify-center gap-2 shadow-sm active:scale-95">
+                                    <i data-lucide="shopping-cart" class="w-4 h-4"></i>
+                                    <span>أضف للسلة</span>
+                                </button>
+                                <button onclick="orderViaWhatsApp(${product.id})" class="col-span-1 py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-500 text-emerald-600 hover:text-white border border-emerald-200 transition-colors flex items-center justify-center" title="طلب سريع عبر واتساب">
+                                    <i data-lucide="message-circle" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+                `;
+            }).join('');
+
+            lucide.createIcons();
+        }
+
+        // 3. نظام الفلترة والبحث والترتيب
+        function filterByCategory(cat) {
+            currentCategory = cat;
+            
+            // تحديث شكل أزرار التبويبات
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                if (btn.dataset.cat === cat) {
+                    btn.className = 'cat-btn active px-4 py-2 rounded-xl text-sm font-bold whitespace-nowrap transition-all bg-brand-dark text-white shadow-sm';
+                } else {
+                    btn.className = 'cat-btn px-4 py-2 rounded-xl text-sm font-bold whitespace-nowrap transition-all bg-slate-100 text-slate-600 hover:bg-slate-200';
+                }
+            });
+
+            applyFilters();
+        }
+
+        function handleSearch(val) {
+            currentSearch = val.trim().toLowerCase();
+            // مزامنة حقلي البحث (الموبايل والكمبيوتر)
+            document.getElementById('searchInputDesktop').value = val;
+            document.getElementById('searchInputMobile').value = val;
+            
+            const clearBtn = document.getElementById('clearSearchBtn');
+            if (clearBtn) {
+                clearBtn.classList.toggle('hidden', val.length === 0);
+            }
+            applyFilters();
+        }
+
+        function clearSearch() {
+            handleSearch('');
+        }
+
+        function applyFilters() {
+            const brandVal = document.getElementById('brandFilter').value;
+            const featureVal = document.getElementById('featureFilter').value;
+            const sortVal = document.getElementById('sortFilter').value;
+
+            let filtered = products.filter(p => {
+                // فلتر القسم
+                let catMatch = true;
+                if (currentCategory === 'ac') {
+                    catMatch = p.category.startsWith('ac') || p.type === 'ac';
+                } else if (currentCategory === 'filter-heater') {
+                    catMatch = p.category === 'filter' || p.category === 'heater';
+                } else if (currentCategory !== 'all') {
+                    catMatch = p.category === currentCategory;
+                }
+
+                // فلتر الماركة
+                const brandMatch = brandVal === 'all' || p.brand === brandVal;
+
+                // فلتر المواصفات
+                let featureMatch = true;
+                if (featureVal !== 'all') {
+                    featureMatch = p.name.includes(featureVal) || p.specs.includes(featureVal);
+                }
+
+                // فلتر البحث النصي
+                let searchMatch = true;
+                if (currentSearch) {
+                    searchMatch = p.name.toLowerCase().includes(currentSearch) ||
+                                  p.brand.toLowerCase().includes(currentSearch) ||
+                                  p.specs.toLowerCase().includes(currentSearch);
+                }
+
+                return catMatch && brandMatch && featureMatch && searchMatch;
+            });
+
+            // الترتيب
+            if (sortVal === 'price-asc') {
+                filtered.sort((a, b) => a.price - b.price);
+            } else if (sortVal === 'price-desc') {
+                filtered.sort((a, b) => b.price - a.price);
+            } else if (sortVal === 'discount-desc') {
+                filtered.sort((a, b) => {
+                    const savB = (b.oldPrice && b.oldPrice > b.price) ? (b.oldPrice - b.price) : 0;
+                    const savA = (a.oldPrice && a.oldPrice > a.price) ? (a.oldPrice - a.price) : 0;
+                    return savB - savA;
+                });
+            }
+
+            renderProducts(filtered);
+        }
+
+        function resetFilters() {
+            currentCategory = 'all';
+            currentSearch = '';
+            document.getElementById('searchInputDesktop').value = '';
+            document.getElementById('searchInputMobile').value = '';
+            document.getElementById('brandFilter').value = 'all';
+            document.getElementById('featureFilter').value = 'all';
+            document.getElementById('sortFilter').value = 'default';
+            const clearBtn = document.getElementById('clearSearchBtn');
+            if (clearBtn) clearBtn.classList.add('hidden');
+            filterByCategory('all');
+        }
+
+        // 4. إدارة سلة المشتريات (Cart Logic)
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+
+            const existingItem = cart.find(item => item.id === productId);
+            if (existingItem) {
+                existingItem.qty += 1;
+            } else {
+                cart.push({ ...product, qty: 1 });
+            }
+
+            saveState();
+            updateCartUI();
+            showToast(`تم إضافة "${product.name}" للسلة`);
+        }
+
+        function quickAddById(id) {
+            addToCart(id);
+            toggleCart(true);
+        }
+
+        function updateQty(productId, delta) {
+            const itemIndex = cart.findIndex(item => item.id === productId);
+            if (itemIndex === -1) return;
+
+            cart[itemIndex].qty += delta;
+            if (cart[itemIndex].qty <= 0) {
+                cart.splice(itemIndex, 1);
+            }
+
+            saveState();
+            updateCartUI();
+        }
+
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            saveState();
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+            document.getElementById('cartBadge').textContent = totalItems;
+            document.getElementById('cartDrawerCount').textContent = totalItems;
+
+            const cartBody = document.getElementById('cartBody');
+            const cartFooter = document.getElementById('cartFooter');
+
+            if (cart.length === 0) {
+                isCheckoutView = false;
+                cartFooter.classList.add('hidden');
+                cartBody.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-center py-12 space-y-4">
+                        <div class="w-20 h-20 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center">
+                            <i data-lucide="shopping-cart" class="w-10 h-10"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-extrabold text-slate-800">سلة المشتريات فارغة</h3>
+                            <p class="text-xs text-slate-500 mt-1 max-w-xs">تصفح عروض التكييفات وفلاتر المياه وأضف ما يناسبك للاستفادة من الخصومات.</p>
+                        </div>
+                        <button onclick="toggleCart(false)" class="px-5 py-2.5 rounded-xl bg-brand-dark text-white font-bold text-sm">
+                            ابدأ التسوق الآن
+                        </button>
+                    </div>
+                `;
+                lucide.createIcons();
+                return;
+            }
+
+            // حساب الإجماليات
+            let oldTotal = 0;
+            let finalTotal = 0;
+            cart.forEach(item => {
+                const effectiveOld = (item.oldPrice && item.oldPrice > item.price) ? item.oldPrice : item.price;
+                oldTotal += effectiveOld * item.qty;
+                finalTotal += item.price * item.qty;
+            });
+            const savings = oldTotal - finalTotal;
+
+            document.getElementById('cartOldTotal').textContent = formatPrice(oldTotal);
+            document.getElementById('cartSavings').textContent = formatPrice(savings);
+            document.getElementById('cartFinalTotal').textContent = formatPrice(finalTotal);
+
+            if (isCheckoutView) {
+                cartFooter.classList.add('hidden');
+                renderCheckoutForm(finalTotal, savings);
+            } else {
+                cartFooter.classList.remove('hidden');
+                cartBody.innerHTML = cart.map(item => {
+                    const hasItemDiscount = item.oldPrice && item.oldPrice > item.price;
+                    return `
+                    <div class="flex items-center gap-3 p-3 rounded-2xl bg-slate-50 border border-slate-200/80">
+                        <div class="w-14 h-14 rounded-xl bg-white border border-slate-200 flex items-center justify-center shrink-0 overflow-hidden p-1">
+                            <img src="${item.image || FALLBACK_PHOTOS[item.type] || FALLBACK_PHOTOS.ac}" 
+                                 alt="${item.name}" 
+                                 onerror="this.src='${FALLBACK_PHOTOS.ac}'"
+                                 class="w-full h-full object-contain rounded-lg">
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <h4 class="text-xs sm:text-sm font-extrabold text-brand-dark truncate">${item.name}</h4>
+                            <div class="flex items-center gap-2 mt-1">
+                                <span class="text-sm font-black text-sky-600">${formatPrice(item.price)}</span>
+                                ${hasItemDiscount ? `<span class="text-[11px] text-slate-400 line-through">${formatPrice(item.oldPrice)}</span>` : ''}
+                            </div>
+                            <div class="flex items-center justify-between mt-2">
+                                <div class="flex items-center gap-1 bg-white rounded-lg border border-slate-200 p-0.5">
+                                    <button onclick="updateQty(${item.id}, 1)" class="w-6 h-6 rounded-md hover:bg-slate-100 flex items-center justify-center font-bold text-slate-700">+</button>
+                                    <span class="px-2 text-xs font-extrabold">${item.qty}</span>
+                                    <button onclick="updateQty(${item.id}, -1)" class="w-6 h-6 rounded-md hover:bg-slate-100 flex items-center justify-center font-bold text-slate-700">-</button>
+                                </div>
+                                <button onclick="removeFromCart(${item.id})" class="text-rose-500 hover:text-rose-700 p-1" title="حذف">
+                                    <i data-lucide="trash-2" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `}).join('');
+            }
+
+            lucide.createIcons();
+        }
+
+        function showCheckoutForm() {
+            isCheckoutView = true;
+            updateCartUI();
+        }
+
+        function backToCartItems() {
+            isCheckoutView = false;
+            updateCartUI();
+        }
+
+        function renderCheckoutForm(finalTotal, savings) {
+            const cartBody = document.getElementById('cartBody');
+            cartBody.innerHTML = `
+                <div class="space-y-4">
+                    <button onclick="backToCartItems()" class="flex items-center gap-1.5 text-xs font-bold text-sky-600 hover:underline">
+                    <div class="bg-sky-50 border border-sky-200 rounded-2xl p-3.5 text-xs space-y-1.5">
+                        <div class="flex justify-between font-bold text-slate-700">
+                            <span>المبلغ المطلوب عند الاستلام:</span>
+                            <span class="text-base font-black text-brand-dark">${formatPrice(finalTotal)}</span>
+                        </div>
+                        <div class="flex items-center gap-1.5 text-amber-800 bg-amber-100/70 px-2.5 py-1 rounded-lg font-bold">
+                            <i data-lucide="banknote" class="w-4 h-4 text-amber-700"></i>
+                            <span>طريقة الدفع: الدفع نقداً عند الاستلام بعد المعاينة</span>
+                        </div>
+                        ${savings > 0 ? `<p class="text-emerald-700 font-bold">لقد وفرت ${formatPrice(savings)} في هذا الطلب!</p>` : ''}
+                    </div>
+
+                    <form onsubmit="submitOrder(event)" class="space-y-3.5">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">الاسم بالكامل *</label>
+                            <input type="text" id="custName" required placeholder="أدخل اسمك الثلاثي" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-sky-500 outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">رقم الهاتف (واتساب / اتصال) *</label>
+                            <input type="tel" id="custPhone" required placeholder="01xxxxxxxxx" pattern="[0-9+\\s]{10,15}" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-sky-500 outline-none text-right" dir="ltr">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">المحافظة *</label>
+                            <select id="custGov" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white focus:border-sky-500 outline-none">
+                                <option value="القاهرة">القاهرة</option>
+                                <option value="الجيزة">الجيزة</option>
+                                <option value="الإسكندرية">الإسكندرية</option>
+                                <option value="أسيوط">أسيوط</option>
+                                <option value="المنصورة / الدقهلية">المنصورة / الدقهلية</option>
+                                <option value="الشرقية">الشرقية</option>
+                                <option value="المنيا">المنيا</option>
+                                <option value="سوهاج">سوهاج</option>
+                                <option value="محافظة أخرى">محافظة أخرى</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">العنوان بالتفصيل *</label>
+                            <textarea id="custAddress" required rows="2" placeholder="الشارع، رقم العمارة، علامة مميزة..." class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-sky-500 outline-none"></textarea>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">ملاحظات إضافية (اختياري)</label>
+                            <input type="text" id="custNotes" placeholder="مثال: أحتاج تركيب مع التكييف" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:border-sky-500 outline-none">
+                        </div>
+
+                        <button type="submit" class="w-full py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm shadow-lg shadow-emerald-600/25 transition-all flex items-center justify-center gap-2 mt-2">
+                            <i data-lucide="check-circle" class="w-5 h-5"></i>
+                            <span>تأكيد الطلب الآن</span>
+                        </button>
+                    </form>
+                </div>
+            `;
+            lucide.createIcons();
+        }
+
+        function submitOrder(e) {
+            e.preventDefault();
+            const name = document.getElementById('custName').value.trim();
+            const phone = document.getElementById('custPhone').value.trim();
+            const gov = document.getElementById('custGov').value;
+            const address = document.getElementById('custAddress').value.trim();
+            const notes = document.getElementById('custNotes').value.trim();
+
+            const orderNum = 'RT-' + Math.floor(1000 + Math.random() * 9000);
+            let finalTotal = 0;
+            let savings = 0;
+
+            const itemsHtml = cart.map(item => {
+                const effectiveOld = (item.oldPrice && item.oldPrice > item.price) ? item.oldPrice : item.price;
+                finalTotal += item.price * item.qty;
+                savings += (effectiveOld - item.price) * item.qty;
+                return `
+                    <div class="flex justify-between py-1 border-b border-slate-200/70">
+                        <span class="font-bold text-slate-700">${item.name} × ${item.qty}</span>
+                        <span class="font-extrabold text-brand-dark">${formatPrice(item.price * item.qty)}</span>
+                    </div>
+                `;
+            }).join('');
+
+            document.getElementById('orderNumberBadge').textContent = `رقم الطلب: #${orderNum}`;
+            document.getElementById('invoiceSummary').innerHTML = `
+                <div class="pb-2 mb-2 border-b border-slate-200 space-y-1">
+                    <p><strong>العميل:</strong> ${name}</p>
+                    <p><strong>الهاتف:</strong> ${phone}</p>
+                    <p><strong>العنوان:</strong> ${gov} - ${address}</p>
+                    <p><strong>طريقة الدفع:</strong> <span class="text-emerald-700 font-bold">الدفع عند الاستلام (نقداً)</span></p>
+                    ${notes ? `<p><strong>ملاحظات:</strong> ${notes}</p>` : ''}
+                </div>
+                <div class="space-y-1">
+                    ${itemsHtml}
+                </div>
+                ${savings > 0 ? `
+                <div class="pt-2 mt-2 border-t border-slate-200 flex justify-between text-emerald-700 font-bold">
+                    <span>إجمالي التوفير:</span>
+                    <span>${formatPrice(savings)}</span>
+                </div>` : ''}
+                <div class="flex justify-between text-sm font-black text-brand-dark pt-1">
+                    <span>الإجمالي المطلوب عند الاستلام:</span>
+                    <span class="text-sky-600">${formatPrice(finalTotal)}</span>
+                </div>
+            `;
+
+            // تفريغ السلة وإغلاق الدرج وفتح نافذة الفاتورة
+            cart = [];
+            isCheckoutView = false;
+            saveState();
+            updateCartUI();
+            toggleCart(false);
+
+            const modal = document.getElementById('orderSuccessModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            lucide.createIcons();
+        }
+
+        function closeOrderSuccessModal() {
+            const modal = document.getElementById('orderSuccessModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function toggleCart(open) {
+            const overlay = document.getElementById('cartOverlay');
+            const drawer = document.getElementById('cartDrawer');
+
+            if (open) {
+                overlay.classList.remove('hidden');
+                drawer.classList.remove('-translate-x-full');
+                document.body.style.overflow = 'hidden';
+            } else {
+                overlay.classList.add('hidden');
+                drawer.classList.add('-translate-x-full');
+                document.body.style.overflow = '';
+            }
+        }
+
+        // 5. نافذة تفاصيل المنتج السريعة
+        function openProductDetails(id) {
+            const p = products.find(item => item.id === id);
+            if (!p) return;
+
+            const hasDiscount = p.oldPrice && p.oldPrice > p.price;
+            const saving = hasDiscount ? (p.oldPrice - p.price) : 0;
+            const discountPercent = hasDiscount ? Math.round((saving / p.oldPrice) * 100) : 0;
+
+            document.getElementById('detailsModalContent').innerHTML = `
+                <div class="p-5 sm:p-6 space-y-4">
+                    <div class="flex items-center justify-between">
+                        ${hasDiscount 
+                            ? `<span class="px-3 py-1 rounded-full bg-rose-100 text-rose-700 text-xs font-extrabold">خصم ${discountPercent}% • وفر ${saving.toLocaleString('en-US')} ج.م</span>`
+                            : `<span class="px-3 py-1 rounded-full bg-sky-100 text-sky-700 text-xs font-extrabold">عرض مميز من رينو تك</span>`
+                        }
+                        <button onclick="closeDetailsModal()" class="p-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600">
+                            <i data-lucide="x" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+
+                    ${getProductPhotoFrame(p, true)}
+
+                    <div>
+                        <span class="text-xs font-bold text-sky-600">الماركة: ${p.brand}</span>
+                        <h3 class="text-xl font-black text-brand-dark mt-1">${p.name}</h3>
+                        <p class="text-sm text-slate-600 mt-2 leading-relaxed">${p.specs}</p>
+                    </div>
+
+                    <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200/80 space-y-2 text-xs text-slate-600">
+                        <div class="flex items-center gap-2">
+                            <i data-lucide="shield-check" class="w-4 h-4 text-emerald-600"></i>
+                            <span>ضمان الوكيل الرسمي المعتمد في مصر</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i data-lucide="banknote" class="w-4 h-4 text-amber-600"></i>
+                            <span class="font-bold text-slate-800">طريقة الدفع: الدفع نقداً عند الاستلام بعد المعاينة</span>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-between pt-2 border-t border-slate-100">
+                        <div>
+                            ${hasDiscount ? `<span class="text-xs text-slate-400 line-through block">${formatPrice(p.oldPrice)}</span>` : ''}
+                            <span class="text-2xl font-black text-brand-dark">${formatPrice(p.price)}</span>
+                        </div>
+                        <div class="flex gap-2">
+                            <button onclick="addToCart(${p.id}); closeDetailsModal();" class="px-5 py-3 rounded-xl bg-brand-dark hover:bg-sky-600 text-white font-extrabold text-sm transition-colors flex items-center gap-2">
+                                <i data-lucide="shopping-cart" class="w-4 h-4"></i>
+                                <span>أضف للسلة</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            const modal = document.getElementById('detailsModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            lucide.createIcons();
+        }
+
+        function closeDetailsModal() {
+            const modal = document.getElementById('detailsModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // طلب سريع عبر واتساب
+        function orderViaWhatsApp(id) {
+            const p = products.find(item => item.id === id);
+            if (!p) return;
+            const text = encodeURIComponent(`مرحباً متجر رينو تك، أرغب في طلب:\n- ${p.name}\n- السعر: ${formatPrice(p.price)}`);
+            window.open(`https://wa.me/?text=${text}`, '_blank');
+        }
+
+        // 6. لوحة إدارة المنتجات المبسطة (Admin Panel)
+        function openAdminModal() {
+            renderAdminList();
+            const modal = document.getElementById('adminModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            lucide.createIcons();
+        }
+
+        function closeAdminModal() {
+            const modal = document.getElementById('adminModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            resetAdminForm();
+        }
+
+        function renderAdminList() {
+            document.getElementById('adminProductsCount').textContent = products.length;
+            const tbody = document.getElementById('adminProductsList');
+            tbody.innerHTML = products.map(p => `
+                <tr class="hover:bg-slate-50">
+                    <td class="p-2.5">
+                        <img src="${p.image || FALLBACK_PHOTOS[p.type] || FALLBACK_PHOTOS.ac}" 
+                             alt="${p.name}" 
+                             onerror="this.src='${FALLBACK_PHOTOS.ac}'"
+                             class="w-11 h-11 object-contain rounded-lg border border-slate-200 bg-white p-0.5">
+                    </td>
+                    <td class="p-3 font-bold text-slate-800">${p.name}</td>
+                    <td class="p-3 font-extrabold text-sky-600 whitespace-nowrap">${formatPrice(p.price)}</td>
+                    <td class="p-3 text-slate-400 line-through hidden sm:table-cell whitespace-nowrap">${p.oldPrice > p.price ? formatPrice(p.oldPrice) : '—'}</td>
+                    <td class="p-3 text-center whitespace-nowrap">
+                        <button onclick="editProductInAdmin(${p.id})" class="p-1.5 rounded-lg bg-sky-50 text-sky-600 hover:bg-sky-100 ml-1" title="تعديل">
+                            <i data-lucide="edit-3" class="w-4 h-4"></i>
+                        </button>
+                        <button onclick="deleteProductInAdmin(${p.id})" class="p-1.5 rounded-lg bg-rose-50 text-rose-600 hover:bg-rose-100" title="حذف">
+                            <i data-lucide="trash-2" class="w-4 h-4"></i>
+                        </button>
+                    </td>
+                </tr>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        let uploadedAdminDataUrl = '';
+
+        function previewAdminImage(url) {
+            const wrap = document.getElementById('adminImagePreviewWrap');
+            const img = document.getElementById('adminImagePreview');
+            if (url && url.trim().length > 5) {
+                img.src = url.trim();
+                wrap.classList.remove('hidden');
+            } else {
+                wrap.classList.add('hidden');
+            }
+        }
+
+        function handleAdminFileUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            compressImageFile(file, (dataUrl) => {
+                uploadedAdminDataUrl = dataUrl;
+                document.getElementById('prodImageUrl').value = '';
+                previewAdminImage(dataUrl);
+            });
+        }
+
+        function saveProductFromAdmin(e) {
+            e.preventDefault();
+            const editId = document.getElementById('editProductId').value;
+            const name = document.getElementById('prodName').value.trim();
+            const brand = document.getElementById('prodBrand').value.trim();
+            const category = document.getElementById('prodCategory').value;
+            const specs = document.getElementById('prodSpecs').value.trim();
+            const price = Number(document.getElementById('prodPrice').value);
+            const oldPrice = Number(document.getElementById('prodOldPrice').value) || 0;
+            const imageUrlInput = document.getElementById('prodImageUrl').value.trim();
+
+            const type = category.startsWith('ac') ? 'ac' : category;
+            const finalImage = uploadedAdminDataUrl || imageUrlInput || FALLBACK_PHOTOS[type] || FALLBACK_PHOTOS.ac;
+
+            if (editId) {
+                const idx = products.findIndex(p => p.id === Number(editId));
+                if (idx !== -1) {
+                    const keptImage = (uploadedAdminDataUrl || imageUrlInput) ? finalImage : (products[idx].image || finalImage);
+                    products[idx] = { ...products[idx], name, brand, category, type, specs, price, oldPrice, image: keptImage };
+                }
+                showToast('تم تحديث بيانات وصورة المنتج بنجاح');
+            } else {
+                const newId = products.length ? Math.max(...products.map(p => p.id)) + 1 : 1;
+                products.unshift({
+                    id: newId,
+                    name,
+                    brand,
+                    category,
+                    type,
+                    specs,
+                    price,
+                    oldPrice,
+                    badge: 'عرض جديد',
+                    image: finalImage
+                });
+                showToast('تم إضافة المنتج الجديد للمتجر');
+            }
+
+            saveState();
+            resetAdminForm();
+            renderAdminList();
+            applyFilters();
+        }
+
+        function editProductInAdmin(id) {
+            const p = products.find(item => item.id === id);
+            if (!p) return;
+
+            uploadedAdminDataUrl = '';
+            document.getElementById('editProductId').value = p.id;
+            document.getElementById('prodName').value = p.name;
+            document.getElementById('prodBrand').value = p.brand;
+            document.getElementById('prodCategory').value = p.category;
+            document.getElementById('prodSpecs').value = p.specs;
+            document.getElementById('prodPrice').value = p.price;
+            document.getElementById('prodOldPrice').value = p.oldPrice;
+            document.getElementById('prodImageUrl').value = (p.image && !p.image.startsWith('data:')) ? p.image : '';
+            previewAdminImage(p.image);
+
+            document.getElementById('adminFormTitle').textContent = 'تعديل المنتج المحدد';
+            document.getElementById('cancelEditBtn').classList.remove('hidden');
+        }
+
+        function deleteProductInAdmin(id) {
+            products = products.filter(p => p.id !== id);
+            saveState();
+            renderAdminList();
+            applyFilters();
+            showToast('تم حذف المنتج من القائمة');
+        }
+
+        function resetAdminForm() {
+            document.getElementById('productForm').reset();
+            document.getElementById('editProductId').value = '';
+            uploadedAdminDataUrl = '';
+            document.getElementById('adminImagePreviewWrap').classList.add('hidden');
+            document.getElementById('adminFormTitle').textContent = 'إضافة منتج / عرض جديد';
+            document.getElementById('cancelEditBtn').classList.add('hidden');
+        }
+
+        function restoreDefaultProducts() {
+            products = [...DEFAULT_PRODUCTS];
+            saveState();
+            renderAdminList();
+            applyFilters();
+            showToast('تمت استعادة قائمة منتجات رينو تك الافتراضية');
+        }
+
+        // إشعار Toast
+        let toastTimeout;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMessage').textContent = msg;
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 2600);
+        }
+
+        // التهيئة عند تحميل الصفحة
+        window.addEventListener('DOMContentLoaded', () => {
+            renderProducts(products);
+            updateCartUI();
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
